@@ -177,8 +177,8 @@ function extractAppEntries(readmeContent) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
 
-    // Detect ## Apps section start
-    if (/^## Apps\b/i.test(line)) {
+    // Detect ## Apps or ## 應用程式 section start
+    if (/^## (?:Apps\b|應用程式\s*$)/i.test(line)) {
       inAppsSection = true;
       continue;
     }
@@ -197,9 +197,9 @@ function extractAppEntries(readmeContent) {
       continue;
     }
 
-    // Match list entries: * [Name](url): description  OR  * [Name](url) - description
+    // Match list entries: * [Name](url): description  OR  * [Name](url)：description  OR  * [Name](url) - description
     const match = line.match(
-      /^\s*\*\s+\[([^\]]+)\]\(([^)]+)\)[:\s-]+(.*)$/
+      /^\s*\*\s+\[([^\]]+)\]\(([^)]+)\)[:：\s—-]+(.*)$/
     );
     if (match) {
       entries.push({
